@@ -1,1109 +1,684 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-	<!-- Global site tag (gtag.js) - Google Analytics -->
-	<script async src="https://www.googletagmanager.com/gtag/js?id=UA-161424619-1"></script>
-	<script>
-	  window.dataLayer = window.dataLayer || [];
-	  function gtag(){dataLayer.push(arguments);}
-	  gtag('js', new Date());
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Harshit Ruwali - Software Engineer. Writing about backend systems, security, and infrastructure at sp00fexpl01t.">
+    <meta name="keywords" content="Software Engineer, Backend, Python, FastAPI, AWS, PostgreSQL, DevOps, Blog">
+    <meta name="author" content="Harshit Ruwali">
 
-	  gtag('config', 'UA-161424619-1');
-	</script>
+    <!-- Open Graph -->
+    <meta property="og:title" content="Harshit Ruwali - Software Engineer">
+    <meta property="og:description" content="Writing about backend systems, security, and infrastructure at sp00fexpl01t.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://harshitruwali.github.io/">
 
-	<title>Harshit Ruwali | sp00fexpl01t</title>
-	<meta charset="utf-8" name = "description" content="Final year Computer Science undergraduate. Deep Learning Enthusiast, Pentester and Full Stack Developer.">
-    <!--favicon-->
-    <link rel="apple-touch-icon" sizes="180x180" href="img/index/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="img/index/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="img/index/favicon-16x16.png">
-    <link rel="manifest" href="img/index/site.webmanifest">
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:site" content="@harshitruwali">
+    <meta name="twitter:creator" content="@harshitruwali">
 
-    <link rel="stylesheet" href="css/bootstrap.min.css">
-    <link rel="stylesheet" href="css/font-awesome.min.css">
-    <link rel="stylesheet" href='css/resources.css'>
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/services.css">
-    <link rel="stylesheet" href="css/animate.css">
-    <link rel="stylesheet" href="css/flexslider.css">
-    <link rel="stylesheet" href="css/alert.css">
-    <link rel="stylesheet" href="css/modern-style.css">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    
-    <meta name="google-site-verification" content="bSyr0z4iYbF4K7fT7GemLYW-ZG6vR_SPQTMfMvOyIAM" />
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png">
+    <link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png">
+    <link rel="manifest" href="/assets/favicon/site.webmanifest">
 
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                }
+            }
+        }
+    </script>
+
+    <style>
+        * { scroll-behavior: smooth; }
+        body { background-color: #111827; color: #e5e7eb; overflow-x: hidden; counter-reset: section-counter; }
+        ::selection { background-color: #3b82f6; color: #0b1120; }
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: #111827; }
+        ::-webkit-scrollbar-thumb { background-color: #374151; border: 2px solid #111827; }
+        ::-webkit-scrollbar-thumb:hover { background-color: #4b5563; }
+        html { scrollbar-color: #374151 #111827; scrollbar-width: thin; }
+
+        nav { background-color: rgba(17, 24, 39, 0.95); backdrop-filter: blur(10px); padding: 1rem 2rem; position: sticky; top: 0; z-index: 1000; border-bottom: 1px solid #374151; }
+        .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+        .nav-logo { font-family: 'JetBrains Mono', monospace; font-size: 1.3rem; font-weight: 700; color: #3b82f6; text-decoration: none; }
+        .nav-links { display: flex; gap: 2rem; list-style: none; margin: 0; padding: 0; font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; }
+        .nav-links a { color: #e5e7eb; text-decoration: none; font-weight: 500; transition: color 0.2s ease; }
+        .nav-links a::before { content: '> '; color: #4b5563; }
+        .nav-links a:hover { color: #3b82f6; }
+
+        .hero-section { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 2rem; text-align: center; }
+        .hero-content { max-width: 720px; }
+        .hero-kicker { font-family: 'JetBrains Mono', monospace; color: #3b82f6; font-size: 1rem; letter-spacing: 0.05em; margin-bottom: 1rem; }
+        .hero-kicker:first-of-type::after { content: '_'; margin-left: 0.15rem; animation: blink 1.1s steps(1) infinite; }
+        .hero-content h1 { font-size: 2.75rem; font-weight: 700; margin-bottom: 0.75rem; color: #f3f4f6; }
+        .hero-content .subtitle { font-size: 1.25rem; color: #9ca3af; margin-bottom: 2.5rem; }
+        @keyframes blink { 50% { opacity: 0; } }
+        .cta-buttons { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+        .btn { font-family: 'JetBrains Mono', monospace; padding: 0.7rem 1.5rem; border-radius: 0.25rem; font-weight: 500; font-size: 0.9rem; text-decoration: none; cursor: pointer; transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease; display: inline-flex; align-items: center; gap: 0.5rem; border: none; }
+        .btn::before { content: '$ '; opacity: 0.6; }
+        .btn-primary { background-color: #3b82f6; color: white; }
+        .btn-primary:hover { background-color: #2563eb; }
+        .btn-secondary { background-color: transparent; color: #e5e7eb; border: 1px solid #4b5563; }
+        .btn-secondary:hover { border-color: #6b7280; }
+
+        .section { padding: 4rem 2rem; max-width: 1100px; margin: 0 auto; }
+        .section-title { font-family: 'JetBrains Mono', monospace; font-size: 1.5rem; font-weight: 700; margin-bottom: 1.25rem; text-align: left; text-transform: lowercase; color: #f3f4f6; border-bottom: 1px solid #374151; padding-bottom: 0.75rem; }
+        .section-title::before { counter-increment: section-counter; content: counter(section-counter, decimal-leading-zero) '. '; color: #3b82f6; }
+        .section-subtitle { text-align: left; color: #9ca3af; max-width: 600px; margin: 1.5rem 0 2.5rem; }
+
+        .about-grid { display: grid; grid-template-columns: 180px 1fr; gap: 3rem; }
+        .about-meta { font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; }
+        .about-meta div { margin-bottom: 1rem; }
+        .about-meta-label { display: block; color: #4b5563; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.25rem; }
+        .about-text p { max-width: 640px; margin: 0 0 1.25rem; }
+        .about-text p:last-child { margin-bottom: 0; }
+        @media (max-width: 640px) {
+            .about-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+        }
+
+        .blog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+        .blog-card { background-color: #1f2937; border-radius: 0.5rem; overflow: hidden; border: 1px solid #374151; transition: border-color 0.2s ease; display: flex; flex-direction: column; }
+        .blog-card:hover { border-color: #4b5563; }
+        .blog-meta { padding: 1.25rem 1.5rem; background-color: #262f3d; color: #9ca3af; font-size: 0.85rem; }
+        .blog-content { padding: 1.75rem; flex-grow: 1; display: flex; flex-direction: column; }
+        .blog-title { font-size: 1.15rem; font-weight: 600; color: #f3f4f6; margin-bottom: 0.75rem; line-height: 1.4; }
+        .blog-excerpt { color: #d1d5db; margin-bottom: 1rem; flex-grow: 1; line-height: 1.6; font-size: 0.95rem; }
+        .blog-tags { display: flex; flex-wrap: wrap; gap: 0.5rem 0.9rem; margin-bottom: 1rem; }
+        .blog-tag { font-family: 'JetBrains Mono', monospace; color: #9ca3af; font-size: 0.75rem; }
+        .blog-tag::before { content: '['; color: #4b5563; }
+        .blog-tag::after { content: ']'; color: #4b5563; }
+
+        .timeline { position: relative; max-width: 800px; margin: 0 auto; padding-left: 2rem; }
+        .timeline::before { content: ''; position: absolute; left: 0.35rem; top: 0.5rem; bottom: 0.5rem; width: 1px; background-color: #374151; }
+        .timeline-item { position: relative; background-color: #111827; border: 1px solid #374151; border-radius: 0.5rem; padding: 1.5rem 1.75rem; margin-bottom: 1.25rem; }
+        .timeline-item:last-child { margin-bottom: 0; }
+        .timeline-item::before { content: ''; position: absolute; left: -1.85rem; top: 1.85rem; width: 8px; height: 8px; border-radius: 50%; background-color: #4b5563; box-shadow: 0 0 0 4px #1f2937; }
+        .timeline-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.5rem 1rem; margin-bottom: 0.75rem; }
+        .timeline-title-group { display: flex; flex-direction: column; }
+        .timeline-title { font-size: 1.1rem; font-weight: 600; color: #f3f4f6; }
+        .timeline-company { color: #9ca3af; font-weight: 500; font-size: 0.9rem; margin-top: 0.15rem; }
+        .timeline-date { font-family: 'JetBrains Mono', monospace; color: #9ca3af; font-size: 0.75rem; padding: 0.3rem 0.7rem; white-space: nowrap; }
+        .timeline-desc { color: #d1d5db; line-height: 1.65; margin-bottom: 1rem; font-size: 0.95rem; }
+        .timeline-tech { display: flex; flex-wrap: wrap; gap: 0.5rem 0.9rem; }
+        .tech-tag { font-family: 'JetBrains Mono', monospace; color: #9ca3af; font-size: 0.8rem; }
+        .tech-tag::before { content: '['; color: #4b5563; }
+        .tech-tag::after { content: ']'; color: #4b5563; }
+
+        .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+        .project-card { background-color: #1f2937; border: 1px solid #374151; border-radius: 0.5rem; padding: 1.75rem; transition: border-color 0.2s ease; }
+        .project-card:hover { border-color: #4b5563; }
+        .project-header { margin-bottom: 0.75rem; }
+        .project-icon { font-size: 1.75rem; }
+        .project-title { font-size: 1.1rem; font-weight: 600; color: #f3f4f6; margin-bottom: 0.5rem; }
+        .project-desc { color: #d1d5db; line-height: 1.6; font-size: 0.95rem; margin-bottom: 1rem; }
+        .project-tech { display: flex; flex-wrap: wrap; gap: 0.5rem 0.9rem; margin-bottom: 1rem; }
+        .project-link { font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: #3b82f6; text-decoration: none; }
+        .project-link::before { content: '['; color: #4b5563; }
+        .project-link::after { content: ']'; color: #4b5563; }
+        .project-link:hover { text-decoration: underline; }
+
+        .key-block { font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: #e5e7eb; background-color: #111827; border: 1px solid #374151; border-radius: 0.5rem; padding: 1.5rem; max-width: 480px; overflow-x: auto; white-space: nowrap; }
+
+        .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.25rem; margin-top: 3rem; }
+        .contact-card { background-color: #1f2937; padding: 1.75rem; border-radius: 0.5rem; border: 1px solid #374151; text-align: center; }
+        .contact-icon { font-size: 1.75rem; margin-bottom: 0.75rem; }
+        .contact-label { color: #9ca3af; font-size: 0.85rem; margin-bottom: 0.4rem; }
+        .contact-link { color: #3b82f6; text-decoration: none; font-weight: 500; word-break: break-word; }
+        .contact-link:hover { text-decoration: underline; }
+
+        footer { background-color: #1f2937; border-top: 1px solid #374151; padding: 2rem; text-align: center; color: #9ca3af; }
+        footer a { color: #3b82f6; text-decoration: none; }
+        footer a:hover { text-decoration: underline; }
+        .social-links { display: flex; justify-content: center; gap: 1.25rem; margin-top: 1rem; flex-wrap: wrap; font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; }
+        .social-link { color: #9ca3af; text-decoration: none; transition: color 0.2s ease; }
+        .social-link::before { content: '['; color: #4b5563; }
+        .social-link::after { content: ']'; color: #4b5563; }
+        .social-link:hover { color: #3b82f6; }
+
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2.25rem; }
+            .hero-content .subtitle { font-size: 1.1rem; }
+            .section-title { font-size: 1.8rem; }
+            .cta-buttons { flex-direction: column; }
+            .btn { justify-content: center; }
+        }
+    </style>
+
+    <title>Harshit Ruwali - Software Engineer</title>
 </head>
 <body>
-    <!-- Loading Screen -->
-    <div class="loading" id="loading">
-        <div class="loader"></div>
-    </div>
-
-	<noscript>
-		<h3 id="javascript-disabled">JavaScript is disabled! Enable JavaScript to see the complete page.</h3>
-		<style>
-			#javascript-disabled {
-				text-align: center;
-				padding: 5px;
-				color: #888;
-			}
-    	    #about {display:none;}
-    	    #skills {display:none;}
-    	    #experience {display:none;}
-    	    #projects {display:none;}
-	    </style>
-	</noscript>
     <!-- Navigation -->
-    <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="navbar">
-        <div class="container">
-            <a class="navbar-brand" href="#home" data-scroll="home">
-                <span class="brand-text">sp00fexpl01t</span>
-            </a>
-            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ml-auto">
-                    <li class="nav-item"><a class="nav-link" href="#home" data-scroll="home">Home</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#about" data-scroll="about">About</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#skills" data-scroll="skills">Skills</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#experience" data-scroll="experience">Experience</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#projects" data-scroll="projects">Projects</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#blog" data-scroll="blog">Blog</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#contact" data-scroll="contact">Contact</a></li>
-                </ul>
-            </div>
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="nav-logo">sp00fexpl01t</a>
+            <ul class="nav-links">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="https://github.com/HarshitRuwali" class="nav-link" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+                <li><a href="#blog" class="nav-link">Blog</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
         </div>
     </nav>
 
-    <!-- Particles Background -->
-    <div id="particles-js"></div>
-
     <!-- Hero Section -->
     <section id="home" class="hero-section">
-        <div class="hero-overlay"></div>
-        <div class="container">
-            <div class="row align-items-center min-vh-100">
-                <div class="col-lg-6" data-aos="fade-right">
-                    <div class="hero-content">
-                        <div class="profile-image-container">
-                            <img alt="Harshit Ruwali" class="profile-image" src="img/pic01.jpg">
-                            <div class="profile-glow"></div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-6" data-aos="fade-left" data-aos-delay="200">
-                    <div class="hero-text">
-                        <h1 class="hero-name">Harshit Ruwali</h1>
-                        <h2 class="hero-alias">a.k.a. <span class="highlight">sp00fexpl01t</span></h2>
-                        <div class="hero-description">
-                            <span class="typing-text"></span>
-                            <span class="cursor">|</span>
-                        </div>
-                        <div class="hero-badges">
-                            <span class="badge badge-primary">Backend Engineering Expert</span>
-                            <span class="badge badge-success">DevOps & Infrastructure</span>
-                            <span class="badge badge-info">ETL & Data Pipelines</span>
-                            <span class="badge badge-warning">AWS Cloud Architect</span>
-                        </div>
-                        <div class="social-links">
-                            <a href="https://github.com/harshitruwali" title="GitHub" target="_blank" class="social-link">
-                                <i class="fa fa-github"></i>
-                            </a>
-                            <a href="https://www.linkedin.com/in/harshitruwali/" title="LinkedIn" target="_blank" class="social-link">
-                                <i class="fa fa-linkedin"></i>
-                            </a>
-                            <a href="https://stackoverflow.com/users/12245463/harshit-ruwali" title="Stack Overflow" target="_blank" class="social-link">
-                                <i class="fa fa-stack-overflow"></i>
-                            </a>
-                            <a href="https://www.hackthebox.eu/profile/415817" title="HackTheBox" target="_blank" class="social-link">
-                                <i class="fa fa-cube"></i>
-                            </a>
-                            <a href="https://tryhackme.com/p/sp00fexpl01t" title="TryHackMe" target="_blank" class="social-link">
-                                <i class="fa fa-shield"></i>
-                            </a>
-                        </div>
-                        <div class="cta-buttons">
-                            <a href="resources/Resume-Harshit-Ruwali.pdf" target="_blank" class="btn btn-primary btn-lg">
-                                <i class="fa fa-download"></i> Download Resume
-                            </a>
-                            <a href="#contact" class="btn btn-outline-light btn-lg" data-scroll="contact">
-                                <i class="fa fa-envelope"></i> Get In Touch
-                            </a>
-                        </div>
-                    </div>
-                </div>
+        <div class="hero-content">
+            <div class="hero-kicker">$ whoami</div>
+            <h1>Harshit Ruwali</h1>
+            <p class="subtitle">Software Engineer</p>
+            <p class="hero-kicker" style="margin-bottom: 2.5rem;">sp00fexpl01t</p>
+            <div class="cta-buttons">
+                <a href="resources/resume.pdf" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Download Resume</a>
+                <a href="#blog" class="btn btn-secondary">Read the Blog</a>
+                <a href="#contact" class="btn btn-secondary">Get in Touch</a>
             </div>
-        </div>
-        <div class="scroll-indicator" data-scroll="about">
-            <div class="scroll-arrow"></div>
         </div>
     </section>
 
     <!-- About Section -->
-    <section id="about" class="section-padding">
-        <div class="container">
-            <div class="row">
-                <div class="col-12">
-                    <h2 class="section-title" data-aos="fade-up">About Me</h2>
-                    <div class="section-subtitle" data-aos="fade-up" data-aos-delay="100">
-                        Passionate technologist bridging security and innovation
+    <section id="about" class="section">
+        <h2 class="section-title">About</h2>
+        <div class="about-grid">
+            <div class="about-meta">
+                <div><span class="about-meta-label">Role</span>Sr. Software Engineer</div>
+                <div><span class="about-meta-label">Focus</span>Systems, Data, AI</div>
+                <div><span class="about-meta-label">Base</span>India</div>
+            </div>
+            <div class="about-text">
+                <p>
+                    I'm a Sr. Software Engineer at BHIVE Workspace, owning the data platform end-to-end: ETL
+                    architecture, warehouse design, vendor integrations, and the infrastructure underneath it. I built
+                    the team's in-house Superset MCP server and the internal data libraries everyone builds on top of.
+                    Before that: serverless migrations at itilite, CI/CD and bastion hosts at Plypicker.
+                </p>
+                <p>
+                    Outside of work I run a homelab that's grown from a Raspberry Pi into a dual-socket Xeon box:
+                    Proxmox, OPNsense, and Tailscale on the networking side, local LLM inference and RAG on the GPU
+                    side. It's where I get to build and break things without a production blast radius.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Work Section -->
+    <section id="work" class="section" style="background-color: #1f2937;">
+        <h2 class="section-title">Work Experience</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-header">
+                    <div class="timeline-title-group">
+                        <div class="timeline-title">Sr. Software Engineer</div>
+                        <div class="timeline-company">BHIVE Workspace</div>
                     </div>
+                    <div class="timeline-date">Jun 2024 &ndash; Present</div>
+                </div>
+                <div class="timeline-desc">
+                    Built and maintained the data platform handling batch processing pipelines and analytics, owning ETL architecture, data warehouse design, vendor integrations, and infrastructure end-to-end. Designed an in-house data ingestion and ETL platform using Python and DBT to load normalized data into a Star Schema warehouse. Built the team's in-house Superset MCP server along with custom internal data libraries and utilities. Contributed to the Reconciliation module automating validation between customer payments and issued invoices, and managed platform infrastructure, deployments, and monitoring across AWS.
+                </div>
+                <div class="timeline-tech">
+                    <span class="tech-tag">Python</span>
+                    <span class="tech-tag">DBT</span>
+                    <span class="tech-tag">PostgreSQL</span>
+                    <span class="tech-tag">AWS</span>
+                    <span class="tech-tag">Superset MCP</span>
                 </div>
             </div>
-            <div class="row align-items-center">
-                <div class="col-lg-6" data-aos="fade-right" data-aos-delay="200">
-                    <div class="about-content">
-                        <p class="lead">
-                            Backend Engineer at BHIVE Workspace specializing in building scalable <strong>data analytics systems</strong>, 
-                            <strong>ETL pipelines</strong>, and <strong>microservices architecture</strong>. Computer Science graduate from VIT Bhopal (2019-2023) 
-                            with expertise in <strong>DevOps</strong>, <strong>cloud infrastructure</strong>, and <strong>backend engineering</strong>.
-                        </p>
-                        <p>
-                            My professional journey focuses on creating robust backend systems, optimizing data pipelines, and implementing 
-                            DevOps best practices. I specialize in Python/FastAPI development, AWS cloud services, and building 
-                            in-house analytics platforms that drive business intelligence and decision-making.
-                        </p>
-                        <div class="achievement-highlight">
-                            <i class="fa fa-server"></i>
-                            <span>Backend Engineering Expert | DevOps Specialist | ETL & Data Pipeline Developer</span>
-                        </div>
-                        <div class="quick-links">
-                            <a href="https://www.hackthebox.eu/profile/415817" target="_blank" class="quick-link">
-                                <i class="fa fa-cube"></i> Pro-Hacker@HackTheBox (Rank 552)
-                            </a>
-                            <a href="https://stackoverflow.com/users/12245463/harshit-ruwali" target="_blank" class="quick-link">
-                                <i class="fa fa-stack-overflow"></i> 1K+ StackOverflow Reputation
-                            </a>
-                            <a href="https://bhiveworkspace.com/" target="_blank" class="quick-link">
-                                <i class="fa fa-building"></i> Current: Backend Engineer @ BHIVE
-                            </a>
-                            <a href="resources/Harshit Ruwali (325A6F7A) – Public.asc" target="_blank" class="quick-link">
-                                <i class="fa fa-key"></i> GPG Public Key
-                            </a>
-                        </div>
+            <div class="timeline-item">
+                <div class="timeline-header">
+                    <div class="timeline-title-group">
+                        <div class="timeline-title">Backend Engineer</div>
+                        <div class="timeline-company">itilite</div>
                     </div>
+                    <div class="timeline-date">Sept 2022 &ndash; May 2024</div>
                 </div>
-                <div class="col-lg-6" data-aos="fade-left" data-aos-delay="400">
-                    <div class="stats-grid">
-                        <div class="stat-item">
-                            <div class="stat-number" data-count="25">0</div>
-                            <div class="stat-label">Projects Completed</div>
-                        </div>
-                        <div class="stat-item">
-                            <div class="stat-number" data-count="3">0</div>
-                            <div class="stat-label">Years Professional Experience</div>
-                        </div>
-                        <div class="stat-item">
-                            <div class="stat-number" data-count="12">0</div>
-                            <div class="stat-label">Technologies Mastered</div>
-                        </div>
-                        <div class="stat-item">
-                            <div class="stat-number" data-count="150">0</div>
-                            <div class="stat-label">Security Challenges Solved</div>
-                        </div>
+                <div class="timeline-desc">
+                    Led key initiatives migrating to a serverless microservices architecture, integrating Priceline vendors and optimizing flight and hotel booking workflows, reducing packaging time from 30s to 5s. Developed and maintained core mobile backend features, launching 4 major enhancements that boosted user engagement by 30%. Resolved an AWS API Gateway 29s timeout by introducing Redis-based response caching and chunked delivery for large payloads.
+                </div>
+                <div class="timeline-tech">
+                    <span class="tech-tag">Python</span>
+                    <span class="tech-tag">FastAPI</span>
+                    <span class="tech-tag">Docker</span>
+                    <span class="tech-tag">MongoDB</span>
+                    <span class="tech-tag">Kafka</span>
+                    <span class="tech-tag">AWS CDK</span>
+                    <span class="tech-tag">AWS Lambda</span>
+                    <span class="tech-tag">NodeJS</span>
+                    <span class="tech-tag">MySQL</span>
+                    <span class="tech-tag">Redis</span>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-header">
+                    <div class="timeline-title-group">
+                        <div class="timeline-title">DevOps Engineer Intern</div>
+                        <div class="timeline-company">Plypicker</div>
                     </div>
+                    <div class="timeline-date">May 2022 &ndash; Sept 2022</div>
+                </div>
+                <div class="timeline-desc">
+                    Implemented CI/CD pipelines using GitHub Actions and AWS CodePipeline for automated deployments to EC2 via CodeDeploy with load balancing, auto-scaling, and monitoring via Zabbix. Strengthened infrastructure security by deploying a Bastion Host across 3 private subnets with controlled internet gateway access.
+                </div>
+                <div class="timeline-tech">
+                    <span class="tech-tag">AWS</span>
+                    <span class="tech-tag">GitHub Actions</span>
+                    <span class="tech-tag">EC2</span>
+                    <span class="tech-tag">CodeDeploy</span>
+                    <span class="tech-tag">Zabbix</span>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Services/Domains Section -->
-    <section class="domains-section">
-        <div class="container">
-            <div class="row">
-                <div class="col-12">
-                    <h2 class="section-title light" data-aos="fade-up">Expertise Areas</h2>
-                    <div class="section-subtitle light" data-aos="fade-up" data-aos-delay="100">
-                        Specialized domains where I create impactful solutions
+    <!-- Education Section -->
+    <section id="education" class="section">
+        <h2 class="section-title">Education</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-header">
+                    <div class="timeline-title-group">
+                        <div class="timeline-title">B.Tech in Computer Science</div>
+                        <div class="timeline-company">Vellore Institute of Technology, Bhopal</div>
                     </div>
+                    <div class="timeline-date">2019 &ndash; 2023</div>
                 </div>
-            </div>
-            <div class="row" id="domains-container">
-                <!-- Domains will be dynamically inserted here -->
-            </div>
-        </div>
-    </section>
-
-    <!-- Skills Section -->
-    <section id="skills" class="section-padding">
-        <div class="container">
-            <div class="row">
-                <div class="col-12">
-                    <h2 class="section-title" data-aos="fade-up">Technical Skills</h2>
-                    <div class="section-subtitle" data-aos="fade-up" data-aos-delay="100">
-                        Technologies and tools I use to build amazing solutions
-                    </div>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-lg-6" data-aos="fade-right" data-aos-delay="200">
-                    <div class="skills-category">
-                        <h4><i class="fa fa-server"></i> Backend & APIs</h4>
-                        <div class="skill-item">
-                            <div class="skill-info">
-                                <span>Python & FastAPI</span>
-                                <span class="skill-percentage">95%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-skill="95"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info">
-                                <span>Microservices Architecture</span>
-                                <span class="skill-percentage">90%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-skill="90"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info">
-                                <span>REST APIs & GraphQL</span>
-                                <span class="skill-percentage">85%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-skill="85"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-6" data-aos="fade-left" data-aos-delay="300">
-                    <div class="skills-category">
-                        <h4><i class="fa fa-cloud"></i> DevOps & Infrastructure</h4>
-                        <div class="skill-item">
-                            <div class="skill-info">
-                                <span>AWS Services & CDK</span>
-                                <span class="skill-percentage">90%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-skill="90"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info">
-                                <span>Docker & Kubernetes</span>
-                                <span class="skill-percentage">85%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-skill="85"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info">
-                                <span>CI/CD Pipelines</span>
-                                <span class="skill-percentage">90%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-skill="90"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-6" data-aos="fade-right" data-aos-delay="400">
-                    <div class="skills-category">
-                        <h4><i class="fa fa-database"></i> Data Engineering & ETL</h4>
-                        <div class="skill-item">
-                            <div class="skill-info">
-                                <span>PostgreSQL & MongoDB</span>
-                                <span class="skill-percentage">90%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-skill="90"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info">
-                                <span>Kafka & Event Streaming</span>
-                                <span class="skill-percentage">85%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-skill="85"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info">
-                                <span>Data Pipelines & ETL</span>
-                                <span class="skill-percentage">85%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-skill="85"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-6" data-aos="fade-left" data-aos-delay="500">
-                    <div class="skills-category">
-                        <h4><i class="fa fa-cogs"></i> Tools & Technologies</h4>
-                        <div class="skill-item">
-                            <div class="skill-info">
-                                <span>Redis & Caching</span>
-                                <span class="skill-percentage">85%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-skill="85"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info">
-                                <span>Monitoring & Observability</span>
-                                <span class="skill-percentage">80%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-skill="80"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info">
-                                <span>Machine Learning</span>
-                                <span class="skill-percentage">75%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-skill="75"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Experience Section -->
-    <section id="experience" class="experience-section">
-        <div class="container">
-            <div class="row">
-                <div class="col-12">
-                    <h2 class="section-title light" data-aos="fade-up">Work Experience</h2>
-                    <div class="section-subtitle light" data-aos="fade-up" data-aos-delay="100">
-                        Professional journey and key contributions
-                    </div>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-12">
-                    <div class="timeline" id="experience-timeline">
-                        <!-- Experience items will be dynamically inserted here -->
-                    </div>
+                <div class="timeline-desc">
+                    CGPA: 8.54/10.
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Projects Section -->
-    <section id="projects" class="section-padding">
-        <div class="container">
-            <div class="row">
-                <div class="col-12">
-                    <h2 class="section-title" data-aos="fade-up">Featured Projects</h2>
-                    <div class="section-subtitle" data-aos="fade-up" data-aos-delay="100">
-                        Innovative solutions that showcase my technical expertise
+    <section id="projects" class="section">
+        <h2 class="section-title">Projects</h2>
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-icon">🧠</div>
+                </div>
+                <div class="project-content">
+                    <div class="project-title">Open Memory Stack</div>
+                    <div class="project-desc">
+                        Self-hosted memory, retrieval, and LLM middleware for AI applications: a durable memory backend, semantic search, and a FastAPI boundary for storing, searching, and updating context.
                     </div>
+                    <div class="project-tech">
+                        <span class="tech-tag">FastAPI</span>
+                        <span class="tech-tag">PostgreSQL</span>
+                        <span class="tech-tag">Qdrant</span>
+                        <span class="tech-tag">Redis</span>
+                        <span class="tech-tag">Docker</span>
+                    </div>
+                    <a href="https://github.com/HarshitRuwali/open-memory-stack" class="project-link" target="_blank" rel="noopener noreferrer">View on GitHub</a>
                 </div>
             </div>
-            <div class="row" id="projects-container">
-                <!-- Projects will be dynamically inserted here -->
-            </div>
-            <div class="row">
-                <div class="col-12 text-center" data-aos="fade-up" data-aos-delay="600">
-                    <a href="https://github.com/harshitruwali" target="_blank" class="btn btn-outline-primary btn-lg">
-                        <i class="fa fa-github"></i> View All Projects on GitHub
-                    </a>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-icon">📊</div>
                 </div>
+                <div class="project-content">
+                    <div class="project-title">Persistent VM Monitoring Stack</div>
+                    <div class="project-desc">
+                        Self-hosted monitoring for a Proxmox host, Linux VMs, and Docker-based applications: Grafana for dashboards, Prometheus for metrics, Loki for logs, and Grafana Alloy as the collector agent.
+                    </div>
+                    <div class="project-tech">
+                        <span class="tech-tag">Grafana</span>
+                        <span class="tech-tag">Prometheus</span>
+                        <span class="tech-tag">Loki</span>
+                        <span class="tech-tag">Docker Compose</span>
+                        <span class="tech-tag">Proxmox</span>
+                    </div>
+                    <a href="https://github.com/HarshitRuwali/monitorting-stack" class="project-link" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-icon">⚡</div>
+                </div>
+                <div class="project-content">
+                    <div class="project-title">PgPulse: PostgreSQL Extensions in Rust</div>
+                    <div class="project-desc">
+                        A production-grade PostgreSQL extension built in Rust using unsafe FFI bindings to extend database capabilities at the system level, deployed and tested in RDS environments. Also ships as a service/CLI that monitors a primary and read replica, exposing replication lag and other metrics to Prometheus and Grafana.
+                    </div>
+                    <div class="project-tech">
+                        <span class="tech-tag">Rust</span>
+                        <span class="tech-tag">PostgreSQL</span>
+                        <span class="tech-tag">FFI</span>
+                        <span class="tech-tag">RDS</span>
+                        <span class="tech-tag">Prometheus</span>
+                        <span class="tech-tag">Grafana</span>
+                    </div>
+                    <a href="https://github.com/HarshitRuwali/pgpulse" class="project-link" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-icon">🎙️</div>
+                </div>
+                <div class="project-content">
+                    <div class="project-title">Personalised Voice Assistant with Speaker Identification</div>
+                    <div class="project-desc">
+                        Voice assistant that recognises multiple users via a 1D CNN and FFT-based speaker identification model, achieving 98% accuracy. Integrated speech recognition, intent handling, and real-time interaction through Flask APIs.
+                    </div>
+                    <div class="project-tech">
+                        <span class="tech-tag">TensorFlow</span>
+                        <span class="tech-tag">Keras</span>
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">PyAudio</span>
+                        <span class="tech-tag">Flask</span>
+                    </div>
+                    <a href="https://github.com/SkyDocs/personalised-voice-assistant" class="project-link" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-icon">🤖</div>
+                </div>
+                <div class="project-content">
+                    <div class="project-title">OpenClaw: Personal AI Assistant</div>
+                    <div class="project-desc">
+                        Self-hosted an open-source personal AI assistant as a systemd gateway service on my homelab, bridged into Matrix and WhatsApp for always-on access, with a persistent memory layer built on top of Open Memory Stack.
+                    </div>
+                    <div class="project-tech">
+                        <span class="tech-tag">OpenClaw</span>
+                        <span class="tech-tag">Matrix</span>
+                        <span class="tech-tag">systemd</span>
+                        <span class="tech-tag">Multi-channel</span>
+                    </div>
+                    <a href="https://openclaw.ai" class="project-link" target="_blank" rel="noopener noreferrer">Project Site</a>
+                </div>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 3rem;">
+            <a href="https://github.com/harshitruwali?tab=repositories" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+                View All Projects on GitHub
+            </a>
+        </div>
+    </section>
+
+    <!-- Homelab Section -->
+    <section id="homelab" class="section">
+        <h2 class="section-title">Homelab</h2>
+        <p class="section-subtitle" style="margin-left: 0; margin-bottom: 1rem;">
+            Started with a Raspberry Pi as a cheap Linux playground in 2020, now a dual-socket Xeon workstation running Proxmox, OPNsense, Tailscale, and local LLM inference. Networking is the part I enjoy most, and half the fun is debugging why it didn't work.
+        </p>
+        <p style="margin: -1rem 0 2.5rem;">
+            <a href="https://blog.sp00fexpl01t.rocks/from-raspberry-pi-to-proxmox-my-homelab-journey/" target="_blank" rel="noopener noreferrer" class="project-link">Read the full homelab story</a>
+        </p>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-header">
+                    <div class="timeline-title-group">
+                        <div class="timeline-title">Raspberry Pi 4B</div>
+                        <div class="timeline-company">First homelab machine</div>
+                    </div>
+                    <div class="timeline-date">2020</div>
+                </div>
+                <div class="timeline-desc">
+                    Bought during COVID lockdown as a cheap Linux playground: install Ubuntu Server, break it, reinstall, repeat. Learned SSH, systemd, cron, and Docker the hard way. SD cards turned out to be terrible for anything that mattered.
+                </div>
+                <div class="timeline-tech">
+                    <span class="tech-tag">Ubuntu Server</span>
+                    <span class="tech-tag">SSH</span>
+                    <span class="tech-tag">Docker</span>
+                    <span class="tech-tag">systemd</span>
+                    <span class="tech-tag">cron</span>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-header">
+                    <div class="timeline-title-group">
+                        <div class="timeline-title">Arch Linux Desktop</div>
+                        <div class="timeline-company">Daily driver</div>
+                    </div>
+                    <div class="timeline-date">2021 &ndash; Present</div>
+                </div>
+                <div class="timeline-desc">
+                    Hopped through Garuda, Debian, Ubuntu, and Pop!_OS before landing on Arch with i3. Installing it was the easy part: configuring drivers, display managers, and audio is where the real learning happened.
+                </div>
+                <div class="timeline-tech">
+                    <span class="tech-tag">Arch Linux</span>
+                    <span class="tech-tag">i3</span>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-header">
+                    <div class="timeline-title-group">
+                        <div class="timeline-title">Raspberry Pi 5 + Network Gear</div>
+                        <div class="timeline-company">The "can I self-host this?" era</div>
+                    </div>
+                    <div class="timeline-date">March 2023</div>
+                </div>
+                <div class="timeline-desc">
+                    Upgraded to a Pi 5, picked up a TP-Link ER605 router and a 16-port PoE switch. Every open-source tool became a question: Plex, reverse proxies, Docker Compose stacks, monitoring, backups, VPNs, DNS.
+                </div>
+                <div class="timeline-tech">
+                    <span class="tech-tag">Docker Compose</span>
+                    <span class="tech-tag">Plex</span>
+                    <span class="tech-tag">Reverse Proxy</span>
+                    <span class="tech-tag">VPN</span>
+                    <span class="tech-tag">DNS</span>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-header">
+                    <div class="timeline-title-group">
+                        <div class="timeline-title">MiniPC</div>
+                        <div class="timeline-company">Build/test machine</div>
+                    </div>
+                    <div class="timeline-date">March 2026</div>
+                </div>
+                <div class="timeline-desc">
+                    Small and quiet but capable enough to run Rust builds without cooking my laptop. A bridge between Pi experiments and a proper dev workflow.
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-header">
+                    <div class="timeline-title-group">
+                        <div class="timeline-title">Dell Precision T7920</div>
+                        <div class="timeline-company">The big leap</div>
+                    </div>
+                    <div class="timeline-date">Late 2026</div>
+                </div>
+                <div class="timeline-desc">
+                    Dual Xeon 6138 (40 cores / 80 threads), 128GB ECC RAM, and an RTX A5000 with 24GB VRAM, running Proxmox as the hypervisor. Opened up local model inference: Qwen, embeddings, vector DBs, RAG pipelines, and taught me about VRAM pressure and GPU scheduling the hard way.
+                </div>
+                <div class="timeline-tech">
+                    <span class="tech-tag">Proxmox</span>
+                    <span class="tech-tag">RTX A5000</span>
+                    <span class="tech-tag">Local LLM Inference</span>
+                    <span class="tech-tag">RAG</span>
+                </div>
+            </div>
+        </div>
+        <p style="max-width: 800px; margin: 2.5rem 0 0; color: #9ca3af; font-size: 0.95rem;">
+            <strong style="color: #e5e7eb;">Current stack:</strong>
+            <span class="timeline-tech" style="display: inline-flex;">
+                <span class="tech-tag">OPNsense</span>
+                <span class="tech-tag">Tailscale</span>
+                <span class="tech-tag">VLANs</span>
+                <span class="tech-tag">Proxmox</span>
+            </span>
+            A firewall, isolated networks, and VLANs keep AI workloads off the LAN while exposing only what's needed over Tailscale.
+        </p>
+        <p style="max-width: 800px; margin: 1rem 0 0; color: #9ca3af; font-size: 0.95rem;">
+            <strong style="color: #e5e7eb;">Next up:</strong> a proper NAS, Ceph, high availability, better observability, cleaner GitOps workflows, and maybe Kubernetes.
+        </p>
+    </section>
+
+    <!-- Achievements Section -->
+    <section id="achievements" class="section" style="background-color: #1f2937;">
+        <h2 class="section-title">Achievements</h2>
+        <div class="contact-grid">
+            <div class="contact-card">
+                <div class="contact-icon">📈</div>
+                <div class="contact-label">StackOverflow</div>
+                <a href="https://stackoverflow.com/users/12245463/harshit-ruwali" class="contact-link" target="_blank" rel="noopener noreferrer">1k+ Reputation</a>
+            </div>
+            <div class="contact-card">
+                <div class="contact-icon">🏆</div>
+                <div class="contact-label">Sony's Dream to Reality Contest</div>
+                <span class="contact-link">Top 12 Nationwide</span>
+            </div>
+            <div class="contact-card">
+                <div class="contact-icon">🔒</div>
+                <div class="contact-label">HackTheBox</div>
+                <a href="https://app.hackthebox.com/profile/415817" class="contact-link" target="_blank" rel="noopener noreferrer">Pro-Hacker, World Rank 552</a>
+            </div>
+            <div class="contact-card">
+                <div class="contact-icon">🚩</div>
+                <div class="contact-label">TryHackMe</div>
+                <a href="https://tryhackme.com/p/sp00fexpl01t" class="contact-link" target="_blank" rel="noopener noreferrer">Wizard[0xA], Top 1% Worldwide</a>
             </div>
         </div>
     </section>
 
     <!-- Blog Section -->
-    <section id="blog" class="blog-section">
-        <div class="container">
-            <div class="row">
-                <div class="col-12">
-                    <h2 class="section-title light" data-aos="fade-up">Latest from My Blog</h2>
-                    <div class="section-subtitle light" data-aos="fade-up" data-aos-delay="100">
-                        Tech insights, career reflections, and industry thoughts
-                    </div>
-                </div>
+    <section id="blog" class="section">
+        <h2 class="section-title">Latest from the Blog</h2>
+        <p class="section-subtitle">Notes on systems, security, infrastructure, and everything in between.</p>
+        <div class="blog-grid" id="blog-preview">
+            <div style="text-align: center; padding: 2rem; color: #9ca3af; grid-column: 1/-1;">
+                Loading blog posts...
             </div>
-            <div class="row">
-                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="200">
-                    <div class="blog-card">
-                        <div class="blog-header">
-                            <span class="blog-date">13 Oct 2025</span>
-                            <span class="blog-readtime">4 min read</span>
-                        </div>
-                        <h3 class="blog-title">
-                            <a href="https://blog.sp00fexpl01t.rocks/corporate-journey-in-tech/" target="_blank">
-                                My Life in the Corporate World So Far
-                            </a>
-                        </h3>
-                        <p class="blog-excerpt">
-                            From a nervous intern staring at Node.js code to building scalable systems and data pipelines — it's been one wild ride. Here's my unfiltered take on the corporate world, the growth, the chaos, and the lessons learned along the way.
-                        </p>
-                        <div class="blog-tags">
-                            <span class="tag">Career</span>
-                            <span class="tag">Corporate Life</span>
-                            <span class="tag">Tech Industry</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="300">
-                    <div class="blog-card">
-                        <div class="blog-header">
-                            <span class="blog-date">07 Sep 2024</span>
-                            <span class="blog-readtime">5 min read</span>
-                        </div>
-                        <h3 class="blog-title">
-                            <a href="https://blog.sp00fexpl01t.rocks/clean-code-bullshit/" target="_blank">
-                                Clean Code Bullshit?
-                            </a>
-                        </h3>
-                        <p class="blog-excerpt">
-                            What is all this about clean code that we all hear? A critical look at Robert C. Martin's Clean Code principles and whether they're actually practical in real-world development scenarios.
-                        </p>
-                        <div class="blog-tags">
-                            <span class="tag">Clean Code</span>
-                            <span class="tag">Software Engineering</span>
-                            <span class="tag">Best Practices</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="400">
-                    <div class="blog-card">
-                        <div class="blog-header">
-                            <span class="blog-date">22 Jun 2024</span>
-                            <span class="blog-readtime">6 min read</span>
-                        </div>
-                        <h3 class="blog-title">
-                            <a href="https://blog.sp00fexpl01t.rocks/devops-roadmap/" target="_blank">
-                                DevOps Roadmap
-                            </a>
-                        </h3>
-                        <p class="blog-excerpt">
-                            After working in the Software industry for more than 2 years, I've learned the importance of understanding how applications are hosted. Here's a comprehensive roadmap for DevOps knowledge.
-                        </p>
-                        <div class="blog-tags">
-                            <span class="tag">DevOps</span>
-                            <span class="tag">Cloud</span>
-                            <span class="tag">Infrastructure</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="500">
-                    <div class="blog-card">
-                        <div class="blog-header">
-                            <span class="blog-date">05 Aug 2024</span>
-                            <span class="blog-readtime">5 min read</span>
-                        </div>
-                        <h3 class="blog-title">
-                            <a href="https://blog.sp00fexpl01t.rocks/a-take-on-life/" target="_blank">
-                                A Take on Life...
-                            </a>
-                        </h3>
-                        <p class="blog-excerpt">
-                            Living in my early 20s, working in a start-up as a Software Engineer, leaving less time to do all the things you dreamed of. Reflections on work-life balance and pursuing dreams.
-                        </p>
-                        <div class="blog-tags">
-                            <span class="tag">Life</span>
-                            <span class="tag">Work-Life Balance</span>
-                            <span class="tag">Startup Life</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="600">
-                    <div class="blog-card">
-                        <div class="blog-header">
-                            <span class="blog-date">01 Jun 2024</span>
-                            <span class="blog-readtime">3 min read</span>
-                        </div>
-                        <h3 class="blog-title">
-                            <a href="https://blog.sp00fexpl01t.rocks/raivo-just-went-rouge/" target="_blank">
-                                Raivo Just Went Rogue
-                            </a>
-                        </h3>
-                        <p class="blog-excerpt">
-                            Raivo, a famous open-source 2FA manager for iOS, just added a paywall to its application, and things are just messed up. The app is crashing and blocking users from their accounts.
-                        </p>
-                        <div class="blog-tags">
-                            <span class="tag">Security</span>
-                            <span class="tag">2FA</span>
-                            <span class="tag">Open Source</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="700">
-                    <div class="blog-card">
-                        <div class="blog-header">
-                            <span class="blog-date">29 May 2024</span>
-                            <span class="blog-readtime">3 min read</span>
-                        </div>
-                        <h3 class="blog-title">
-                            <a href="https://blog.sp00fexpl01t.rocks/obsf4-proxy-for-tor/" target="_blank">
-                                Configuring obsf4 Proxy for Tor
-                            </a>
-                        </h3>
-                        <p class="blog-excerpt">
-                            If you've used Tor, you've probably heard about "bridges", "obsf4", "exit nodes". Let's have a deeper dive into the obsf4 proxy configuration for enhanced privacy and security.
-                        </p>
-                        <div class="blog-tags">
-                            <span class="tag">Privacy</span>
-                            <span class="tag">Tor</span>
-                            <span class="tag">Cybersecurity</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-12 text-center" data-aos="fade-up" data-aos-delay="800">
-                    <a href="https://blog.sp00fexpl01t.rocks/" target="_blank" class="btn btn-outline-light btn-lg">
-                        <i class="fa fa-external-link"></i> Read All Articles on My Blog
-                    </a>
-                </div>
-            </div>
+        </div>
+        <div style="text-align: center; margin-top: 3rem;">
+            <a href="/blog/" class="btn btn-primary">Read All Posts</a>
         </div>
     </section>
 
     <!-- Contact Section -->
-    <section id="contact" class="contact-section">
-        <div class="container">
-            <div class="row">
-                <div class="col-12">
-                    <h2 class="section-title light" data-aos="fade-up">Get In Touch</h2>
-                    <div class="section-subtitle light" data-aos="fade-up" data-aos-delay="100">
-                        Let's collaborate on something amazing
-                    </div>
-                </div>
+    <section id="contact" class="section">
+        <h2 class="section-title">Get In Touch</h2>
+        <p class="section-subtitle">
+            Have an interesting project or just want to chat? Reach out on any of these.
+        </p>
+        <div class="contact-grid">
+            <div class="contact-card">
+                <div class="contact-icon">📧</div>
+                <div class="contact-label">Email</div>
+                <a href="mailto:ruwaliharshit@gmail.com" class="contact-link">ruwaliharshit@gmail.com</a>
             </div>
-            <div class="row">
-                <div class="col-lg-8 mx-auto">
-                    <div class="contact-grid" data-aos="fade-up" data-aos-delay="200">
-                        <div class="contact-item">
-                            <a href="mailto:ruwaliharshit@gmail.com" class="contact-link">
-                                <i class="fa fa-envelope"></i>
-                                <span>Email</span>
-                                <small>ruwaliharshit@gmail.com</small>
-                            </a>
-                        </div>
-                        <div class="contact-item">
-                            <a href="https://t.me/harshitruwali" target="_blank" class="contact-link">
-                                <i class="fa fa-telegram"></i>
-                                <span>Telegram</span>
-                                <small>@harshitruwali</small>
-                            </a>
-                        </div>
-                        <div class="contact-item">
-                            <a href="https://www.linkedin.com/in/harshitruwali/" target="_blank" class="contact-link">
-                                <i class="fa fa-linkedin"></i>
-                                <span>LinkedIn</span>
-                                <small>Connect professionally</small>
-                            </a>
-                        </div>
-                        <div class="contact-item">
-                            <a href="https://twitter.com/harshitruwali" target="_blank" class="contact-link">
-                                <i class="fa fa-twitter"></i>
-                                <span>X/Twitter</span>
-                                <small>@harshitruwali</small>
-                            </a>
-                        </div>
-                    </div>
-                </div>
+            <div class="contact-card">
+                <div class="contact-icon">🐦</div>
+                <div class="contact-label">Twitter</div>
+                <a href="https://twitter.com/harshitruwali" class="contact-link" target="_blank" rel="noopener noreferrer">@harshitruwali</a>
+            </div>
+            <div class="contact-card">
+                <div class="contact-icon">💼</div>
+                <div class="contact-label">LinkedIn</div>
+                <a href="https://linkedin.com/in/harshitruwali" class="contact-link" target="_blank" rel="noopener noreferrer">harshitruwali</a>
+            </div>
+            <div class="contact-card">
+                <div class="contact-icon">✈️</div>
+                <div class="contact-label">Telegram</div>
+                <a href="https://t.me/harshitruwali" class="contact-link" target="_blank" rel="noopener noreferrer">@harshitruwali</a>
             </div>
         </div>
     </section>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-8 mx-auto text-center">
-                    <p class="footer-text">
-                        &copy; 2024 Harshit Ruwali (sp00fexpl01t). Crafted with <i class="fa fa-heart"></i> and lots of <i class="fa fa-coffee"></i>
-                    </p>
-                    <div class="footer-links">
-                        <a href="resources/Resume-Harshit-Ruwali.pdf" target="_blank">Resume</a>
-                        <span>•</span>
-                        <a href="resources/Harshit Ruwali (325A6F7A) – Public.asc" target="_blank">GPG Key</a>
-                        <span>•</span>
-                        <a href="https://github.com/harshitruwali" target="_blank">GitHub</a>
-                    </div>
-                </div>
-            </div>
+    <!-- GPG Key Section -->
+    <section id="gpg" class="section">
+        <h2 class="section-title">GPG Key</h2>
+        <p class="section-subtitle" style="margin-left: 0;">
+            Encrypt or verify anything you send me.
+        </p>
+        <div class="key-block">
+            <div>Key ID: <span style="color: #3b82f6;">0x325A6F7A</span></div>
+            <div style="margin-top: 0.75rem; color: #9ca3af;">Fingerprint:</div>
+            <div>3049 D537 4C8A 649C 566F&nbsp;&nbsp;D92A 2216 13AA 325A 6F7A</div>
         </div>
-        <div class="scroll-to-top" id="scrollToTop">
-            <i class="fa fa-chevron-up"></i>
+        <p style="margin-top: 1.5rem;">
+            <a href="resources/Harshit%20Ruwali%20%28325A6F7A%29%20%E2%80%93%20Public.asc" class="project-link" target="_blank" rel="noopener noreferrer">Download Public Key</a>
+        </p>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p style="margin: 0; font-family: 'JetBrains Mono', monospace; color: #9ca3af;">$ built by sp00fexpl01t</p>
+        <div class="social-links">
+            <a href="https://github.com/harshitruwali" class="social-link" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://twitter.com/harshitruwali" class="social-link" target="_blank" rel="noopener noreferrer">Twitter</a>
+            <a href="https://t.me/harshitruwali" class="social-link" target="_blank" rel="noopener noreferrer">Telegram</a>
+            <a href="https://blog.sp00fexpl01t.rocks" class="social-link" target="_blank" rel="noopener noreferrer">Blog</a>
+            <a href="https://linkedin.com/in/harshitruwali" class="social-link" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         </div>
     </footer>
 
-    <!-- Scripts -->
-    <script src="js/jquery.min.js"></script>
-    <script src="js/popper.min.js"></script>
-    <script src="js/bootstrap.min.js"></script>
-    <script src="js/jquery.easing.1.3.js"></script>
-    <script src="js/jquery.waypoints.min.js"></script>
-    <script src="js/jquery.flexslider-min.js"></script>
-    <script src="js/owl.carousel.min.js"></script>
-    <script src="js/jquery.countTo.js"></script>
-    <script src="js/modernizr-2.6.2.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
-    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
-    
-    <!-- Custom Scripts -->
+    <!-- Main JS -->
     <script>
-        // Initialize AOS (Animate On Scroll)
-        AOS.init({
-            duration: 1000,
-            easing: 'ease-in-out',
-            once: true,
-            mirror: false
-        });
+        const GHOST_API_URL = 'https://blog.sp00fexpl01t.rocks/ghost/api/content/posts/';
+        const GHOST_API_KEY = 'a38d402847f1262f77d6d58db4';
 
-        // Particles.js configuration
-        particlesJS('particles-js', {
-            particles: {
-                number: { value: 80, density: { enable: true, value_area: 800 } },
-                color: { value: '#64ffda' },
-                shape: { type: 'circle' },
-                opacity: { value: 0.5, random: false },
-                size: { value: 3, random: true },
-                line_linked: {
-                    enable: true,
-                    distance: 150,
-                    color: '#64ffda',
-                    opacity: 0.4,
-                    width: 1
-                },
-                move: {
-                    enable: true,
-                    speed: 6,
-                    direction: 'none',
-                    random: false,
-                    straight: false,
-                    out_mode: 'out',
-                    bounce: false
-                }
-            },
-            interactivity: {
-                detect_on: 'canvas',
-                events: {
-                    onhover: { enable: true, mode: 'repulse' },
-                    onclick: { enable: true, mode: 'push' },
-                    resize: true
-                }
-            },
-            retina_detect: true
-        });
+        async function fetchBlogPosts() {
+            const container = document.getElementById('blog-preview');
+            try {
+                const response = await fetch(`${GHOST_API_URL}?key=${GHOST_API_KEY}&limit=6&include=tags&order=published_at%20desc`);
+                if (!response.ok) throw new Error(`Ghost API responded with ${response.status}`);
+                const data = await response.json();
 
-        // Typing animation
-        const typingTexts = [
-            'Backend Engineer @ BHIVE Workspace',
-            'DevOps & Infrastructure Specialist',
-            'ETL & Data Pipeline Developer',
-            'Python & FastAPI Expert', 
-            'Microservices Architecture Designer',
-            'AWS Cloud Solutions Engineer'
-        ];
-        
-        let textIndex = 0;
-        let charIndex = 0;
-        let isDeleting = false;
-        const typingElement = document.querySelector('.typing-text');
-        
-        function typeText() {
-            const currentText = typingTexts[textIndex];
-            
-            if (isDeleting) {
-                typingElement.textContent = currentText.substring(0, charIndex - 1);
-                charIndex--;
-            } else {
-                typingElement.textContent = currentText.substring(0, charIndex + 1);
-                charIndex++;
-            }
-            
-            let typeSpeed = isDeleting ? 50 : 100;
-            
-            if (!isDeleting && charIndex === currentText.length) {
-                typeSpeed = 2000;
-                isDeleting = true;
-            } else if (isDeleting && charIndex === 0) {
-                isDeleting = false;
-                textIndex = (textIndex + 1) % typingTexts.length;
-                typeSpeed = 500;
-            }
-            
-            setTimeout(typeText, typeSpeed);
-        }
-        
-        // Start typing animation when page loads
-        document.addEventListener('DOMContentLoaded', typeText);
-
-        // Navbar scroll effect
-        $(window).scroll(function() {
-            if ($(this).scrollTop() > 50) {
-                $('#navbar').addClass('scrolled');
-            } else {
-                $('#navbar').removeClass('scrolled');
-            }
-        });
-
-        // Smooth scrolling for navigation links
-        $('a[data-scroll]').click(function(e) {
-            e.preventDefault();
-            const target = $(this).attr('href');
-            $('html, body').animate({
-                scrollTop: $(target).offset().top - 70
-            }, 800);
-        });
-
-        // Counter animation
-        function animateCounter() {
-            $('.stat-number').each(function() {
-                const $this = $(this);
-                const countTo = $this.attr('data-count');
-                
-                $({ countNum: 0 }).animate({
-                    countNum: countTo
-                }, {
-                    duration: 2000,
-                    easing: 'linear',
-                    step: function() {
-                        $this.text(Math.floor(this.countNum));
-                    },
-                    complete: function() {
-                        $this.text(this.countNum);
-                    }
-                });
-            });
-        }
-
-        // Skill bars animation
-        function animateSkillBars() {
-            $('.skill-progress').each(function() {
-                const skillLevel = $(this).attr('data-skill');
-                $(this).animate({
-                    width: skillLevel + '%'
-                }, 1500);
-            });
-        }
-
-        // Waypoint triggers
-        $('.stats-grid').waypoint(function() {
-            animateCounter();
-        }, { offset: '80%' });
-
-        $('.skills-category').waypoint(function() {
-            animateSkillBars();
-        }, { offset: '80%' });
-
-        // Dynamic domains generation
-        const domains = [
-            {
-                title: "Backend Engineering",
-                icon: "server",
-                url: "#",
-                description: "Scalable microservices and API development with Python & FastAPI"
-            },
-            {
-                title: "DevOps & Cloud", 
-                icon: "cloud",
-                url: "#",
-                description: "CI/CD pipelines, AWS infrastructure, and containerized deployments"
-            },
-            {
-                title: "ETL & Data Pipelines",
-                icon: "database",
-                url: "#", 
-                description: "In-house data analytics systems and real-time processing"
-            },
-            {
-                title: "Deep Learning",
-                icon: "lightbulb-o",
-                url: "deep-learning.html",
-                description: "Neural networks and AI model development"
-            }
-        ];
-
-        // Generate domains HTML
-        function generateDomains() {
-            const container = document.getElementById('domains-container');
-            domains.forEach((domain, index) => {
-                const delay = (index + 1) * 100;
-                const domainHTML = `
-                    <div class="col-lg-3 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="${delay}">
-                        <a href="${domain.url}" class="domain-card">
-                            <div class="domain-icon">
-                                <i class="fa fa-${domain.icon}"></i>
+                if (data.posts && data.posts.length > 0) {
+                    container.innerHTML = data.posts.map(post => `
+                        <div class="blog-card">
+                            <div class="blog-meta">
+                                ${new Date(post.published_at).toLocaleDateString('en-US', {
+                                    year: 'numeric',
+                                    month: 'short',
+                                    day: 'numeric'
+                                })} • ${Math.max(1, Math.ceil(post.reading_time || 5))} min read
                             </div>
-                            <h4>${domain.title}</h4>
-                            <p>${domain.description}</p>
-                            <div class="domain-arrow">
-                                <i class="fa fa-arrow-right"></i>
-                            </div>
-                        </a>
-                    </div>
-                `;
-                container.innerHTML += domainHTML;
-            });
-        }
-
-        // Dynamic experience generation
-        const experiences = [
-            {
-                company: "BHIVE Workspace",
-                position: "Backend Engineer",
-                duration: "Jun 2024 – Present",
-                location: "Bangalore, India",
-                description: "Spearheading development of in-house data analytics system for real-time business intelligence. Optimized backend processes and SQL queries, improving performance by 40%. Built comprehensive data warehousing solutions for enterprise-scale analytics.",
-                highlights: [
-                    "Built REST APIs using FastAPI, SQLAlchemy, and PostgreSQL",
-                    "Automated cron-based sync jobs for HubSpot, Exotel integrations",
-                    "Enhanced observability with Loki, OTEL, and Grafana monitoring",
-                    "Designed and implemented data warehousing architecture with Snowflake",
-                    "Developed ETL pipelines for multi-source data aggregation and transformation",
-                    "Optimized data models and queries for large-scale analytics workloads"
-                ],
-                technologies: ["Python", "FastAPI", "PostgreSQL", "SQLAlchemy", "Loki", "OTEL", "Grafana", "Snowflake", "Data Warehousing", "ETL Pipelines"],
-                icon: "code",
-                url: "https://bhiveworkspace.com/",
-                current: true
-            },
-            {
-                company: "itilite", 
-                position: "Backend Engineer (Intern → Full-time)",
-                duration: "Sept 2022 - Jun 2024",
-                location: "Bangalore, India",
-                description: "Contributed to serverless microservices architecture transformation, integrating Priceline vendors and optimizing flight booking workflows. Reduced packaging time from 30 to 5 seconds. Transitioned from intern to full-time role.",
-                highlights: [
-                    "Implemented flight rescheduling and cancellation workflows",
-                    "Built robust de-duplication logic for hotel booking flows",
-                    "Contributed to mobile backend with 4 new features (30% user engagement increase)",
-                    "Overcame AWS API Gateway 29s timeout using Redis caching",
-                    "Directed 3 POCs including AWS CDK infrastructure implementations",
-                    "Promoted from intern to full-time Backend Engineer"
-                ],
-                technologies: ["Python", "FastAPI", "Docker", "MongoDB", "Kafka", "AWS CDK", "AWS StepFunctions", "AWS Lambda", "JavaScript", "NodeJS", "MySQL", "Redis"],
-                icon: "cloud",
-                url: "https://www.itilite.com/"
-            },
-            {
-                company: "Plypicker",
-                position: "DevOps Engineer Intern", 
-                duration: "May 2022 - Sept 2022",
-                description: "Set up CI/CD pipelines using GitHub Actions and AWS CodePipeline. Deployed solutions with load balancing and auto-scaling capabilities.",
-                highlights: [
-                    "Built CI/CD pipelines with GitHub Actions and AWS CodePipeline",
-                    "Deployed to EC2 instances via CodeDeploy with load balancing",
-                    "Implemented Bastion Host security across 3 subnets",
-                    "Hosted Zabbix monitoring with 6 server slave connections"
-                ],
-                technologies: ["AWS", "CI/CD", "GitHub Actions", "EC2", "CodeDeploy", "Zabbix", "Load Balancing"],
-                icon: "cogs",
-                url: "https://plypicker.com"
-            }
-        ];
-
-        // Generate experience timeline
-        function generateExperience() {
-            const container = document.getElementById('experience-timeline');
-            experiences.forEach((exp, index) => {
-                const side = index % 2 === 0 ? 'left' : 'right';
-                const delay = (index + 1) * 150;
-                const techBadges = exp.technologies.map(tech => `<span class="tech-badge">${tech}</span>`).join('');
-                const currentBadge = exp.current ? '<span class="current-role">Current</span>' : '';
-                const location = exp.location ? `<span class="timeline-location">${exp.location}</span>` : '';
-                
-                // Generate highlights if available
-                const highlights = exp.highlights ? 
-                    `<ul class="experience-highlights">
-                        ${exp.highlights.map(highlight => `<li>${highlight}</li>`).join('')}
-                    </ul>` : '';
-                
-                const expHTML = `
-                    <div class="timeline-item ${side}" data-aos="fade-${side === 'left' ? 'right' : 'left'}" data-aos-delay="${delay}">
-                        <div class="timeline-content">
-                            <div class="timeline-icon">
-                                <i class="fa fa-${exp.icon}"></i>
-                            </div>
-                            <div class="timeline-header">
-                                <h4><a href="${exp.url}" target="_blank">${exp.company}</a></h4>
-                                ${currentBadge}
-                            </div>
-                            <h5>${exp.position}</h5>
-                            <span class="timeline-date">${exp.duration}</span>
-                            ${location}
-                            <p class="experience-description">${exp.description}</p>
-                            ${highlights}
-                            <div class="tech-stack">
-                                ${techBadges}
+                            <div class="blog-content">
+                                <div class="blog-title">${post.title}</div>
+                                <div class="blog-excerpt">${post.custom_excerpt || post.excerpt || 'Read more on the blog...'}</div>
+                                <div class="blog-tags">
+                                    ${post.tags ? post.tags.slice(0, 3).map(tag => `<span class="blog-tag">${tag.name}</span>`).join('') : ''}
+                                </div>
+                                <a href="${post.url}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="width: 100%; justify-content: center; margin-top: auto;">
+                                    Read More
+                                </a>
                             </div>
                         </div>
-                    </div>
-                `;
-                container.innerHTML += expHTML;
-            });
+                    `).join('');
+                } else {
+                    container.innerHTML = '<div style="text-align: center; padding: 2rem; color: #9ca3af; grid-column: 1/-1;">No posts yet. <a href="/blog/" style="color: #3b82f6;">Visit the blog</a></div>';
+                }
+            } catch (error) {
+                console.error('Error fetching blog posts:', error);
+                container.innerHTML = '<div style="text-align: center; padding: 2rem; color: #9ca3af; grid-column: 1/-1;">Unable to load blog posts. <a href="/blog/" style="color: #3b82f6;">Visit the blog directly</a></div>';
+            }
         }
 
-        // Featured projects data
-        const projects = [
-            {
-                title: "SalesSync Analytics Platform",
-                description: "Enterprise-grade ETL system syncing sales data from multiple sources (HubSpot, Exotel) with real-time visualization and business intelligence dashboards.",
-                technologies: ["Python", "FastAPI", "PostgreSQL", "Apache Superset", "ETL", "HubSpot API"],
-                icon: "chart-line",
-                url: "#",
-                featured: true,
-                category: "ETL/Analytics"
-            },
-            {
-                title: "Call Response Analytics Engine",
-                description: "Data pipeline system tracking call patterns and response times with automated alerting for sales optimization and lead management efficiency.",
-                technologies: ["Python", "SQL", "Exotel API", "Data Analytics", "Real-time Processing"],
-                icon: "phone",
-                url: "#",
-                featured: true,
-                category: "ETL/Analytics"
-            },
-            {
-                title: "Microservices Flight Management",
-                description: "Serverless architecture for flight booking workflows with Priceline integration, featuring robust de-duplication and optimization algorithms.",
-                technologies: ["Python", "FastAPI", "AWS Lambda", "Microservices", "Event-driven"],
-                icon: "plane",
-                url: "#",
-                category: "Backend"
-            },
-            {
-                title: "Infrastructure Monitoring Stack",
-                description: "Comprehensive DevOps monitoring solution with Zabbix, SigNoz, and Grafana for distributed systems observability and alerting.",
-                technologies: ["Zabbix", "SigNoz", "Grafana", "Docker", "DevOps", "Monitoring"],
-                icon: "eye",
-                url: "#",
-                category: "DevOps"
-            },
-            {
-                title: "CI/CD Pipeline Architecture",
-                description: "Enterprise CI/CD system with GitHub Actions, AWS CodePipeline, and automated deployments across multiple environments with auto-scaling.",
-                technologies: ["GitHub Actions", "AWS CodePipeline", "EC2", "Load Balancing", "Auto-scaling"],
-                icon: "cogs",
-                url: "#",
-                category: "DevOps"
-            },
-            {
-                title: "HubSpot Data Integration",
-                description: "ETL system for HubSpot email-deal associations with retry logic, constraint validation, and real-time data synchronization.",
-                technologies: ["SQLAlchemy ORM", "FastAPI", "HubSpot API", "ETL", "Data Validation"],
-                icon: "envelope",
-                url: "#",
-                category: "ETL/Analytics"
-            },
-            {
-                title: "Personalised Voice Assistant",
-                description: "AI system recognizing individual speakers with 98% accuracy, featuring advanced audio processing and machine learning algorithms.",
-                technologies: ["TensorFlow", "Keras", "Python", "PyAudio", "Flask", "Audio Processing"],
-                icon: "microphone",
-                url: "https://github.com/SkyDocs/personalised-voice-assistant",
-                category: "AI/ML",
-                duration: "Aug 2020 – Jan 2022"
-            },
-            {
-                title: "Speaker Identification System",
-                description: "1D CNN architecture with Fast Fourier Transform for voice analysis, achieving 98% accuracy in speaker recognition.",
-                technologies: ["TensorFlow", "CNN", "FFT", "Python", "Audio Processing"],
-                icon: "waveform",
-                url: "#",
-                category: "AI/ML",
-                duration: "Aug 2020 - Mar 2021"
-            },
-            {
-                title: "Redis Caching Optimization",
-                description: "High-performance caching solution bypassing AWS API Gateway limitations with intelligent response chunking and delivery optimization.",
-                technologies: ["Redis", "AWS API Gateway", "Caching", "Performance Optimization"],
-                icon: "tachometer",
-                url: "#",
-                category: "Backend"
-            }
-        ];
+        document.addEventListener('DOMContentLoaded', fetchBlogPosts);
 
-        // Generate projects
-        function generateProjects() {
-            const container = document.getElementById('projects-container');
-            projects.slice(0, 9).forEach((project, index) => {
-                const delay = (index + 1) * 100;
-                const techBadges = project.technologies.map(tech => `<span class="tech-badge">${tech}</span>`).join('');
-                const featuredClass = project.featured ? 'featured' : '';
-                const categoryBadge = `<span class="category-badge">${project.category}</span>`;
-                const durationBadge = project.duration ? `<span class="duration-badge">${project.duration}</span>` : '';
-                
-                const projectHTML = `
-                    <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="${delay}">
-                        <div class="project-card ${featuredClass}">
-                            <div class="project-header">
-                                <div class="project-icon">
-                                    <i class="fa fa-${project.icon}"></i>
-                                </div>
-                                <div class="project-badges">
-                                    ${categoryBadge}
-                                    ${durationBadge}
-                                </div>
-                            </div>
-                            <h4>${project.title}</h4>
-                            <p>${project.description}</p>
-                            <div class="tech-stack">
-                                ${techBadges}
-                            </div>
-                            ${project.url !== '#' ? 
-                                `<a href="${project.url}" target="_blank" class="project-link">
-                                    <i class="fa fa-external-link"></i> View Project
-                                </a>` : 
-                                `<span class="project-private">
-                                    <i class="fa fa-lock"></i> Private/Internal Project
-                                </span>`
-                            }
-                        </div>
-                    </div>
-                `;
-                container.innerHTML += projectHTML;
+        // Smooth scroll for nav links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#' && document.querySelector(href)) {
+                    e.preventDefault();
+                    document.querySelector(href).scrollIntoView({ behavior: 'smooth' });
+                }
             });
-        }
-
-        // Scroll to top functionality
-        $(window).scroll(function() {
-            if ($(this).scrollTop() > 300) {
-                $('#scrollToTop').addClass('show');
-            } else {
-                $('#scrollToTop').removeClass('show');
-            }
-        });
-
-        $('#scrollToTop').click(function() {
-            $('html, body').animate({scrollTop: 0}, 800);
-        });
-
-        // Initialize dynamic content
-        $(document).ready(function() {
-            // Hide loading screen
-            setTimeout(function() {
-                $('#loading').addClass('hidden');
-            }, 1500);
-            
-            generateDomains();
-            generateExperience(); 
-            generateProjects();
         });
     </script>
-
-     <div class="alert text-center cookiealert tracker" role="alert">
-        <b>
-            This site contains trackes.</b> The trackes are for research purpose only. I do not give any data and I respect your privacy.<br>
-            You can disable the tracker by using any tracker-blocker add-on.
-
-        <button type="button" class="btn btn-primary btn-sm accepttracker">
-            Okay & Accept
-        </button>
-    </div>
-
-    <script type="text/javascript" src="js/track.js"></script>
-
-
 </body>
 </html>
