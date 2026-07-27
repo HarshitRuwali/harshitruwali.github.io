@@ -1,0 +1,19 @@
+{
+    "name": "Harshit Ruwali - Software Engineer",
+    "short_name": "Harshit Ruwali",
+    "icons": [
+        {
+            "src": "/assets/favicon/favicon-16x16.png",
+            "sizes": "16x16",
+            "type": "image/png"
+        },
+        {
+            "src": "/assets/favicon/favicon-32x32.png",
+            "sizes": "32x32",
+            "type": "image/png"
+        }
+    ],
+    "theme_color": "#111827",
+    "background_color": "#111827",
+    "display": "standalone"
+}
