@@ -3,20 +3,76 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Harshit Ruwali - Software Engineer. Writing about backend systems, security, and infrastructure at sp00fexpl01t.">
-    <meta name="keywords" content="Software Engineer, Backend, Python, FastAPI, AWS, PostgreSQL, DevOps, Blog">
+    <meta name="description" content="sp00fexpl01t is Harshit Ruwali, a Sr. Software Engineer in India working on backend systems, data platforms, DevOps, homelab infrastructure and local LLMs.">
     <meta name="author" content="Harshit Ruwali">
+    <link rel="canonical" href="https://sp00fexpl01t.rocks/">
 
     <!-- Open Graph -->
-    <meta property="og:title" content="Harshit Ruwali - Software Engineer">
-    <meta property="og:description" content="Writing about backend systems, security, and infrastructure at sp00fexpl01t.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://harshitruwali.github.io/">
+    <meta property="og:site_name" content="sp00fexpl01t">
+    <meta property="og:title" content="Harshit Ruwali (sp00fexpl01t) | Sr. Software Engineer">
+    <meta property="og:description" content="Backend systems, data platforms, DevOps, homelab infrastructure and local LLMs. Portfolio and writing of sp00fexpl01t.">
+    <meta property="og:type" content="profile">
+    <meta property="og:url" content="https://sp00fexpl01t.rocks/">
+    <meta property="og:image" content="https://sp00fexpl01t.rocks/assets/images/sp00fexpl01t-logo.png">
+    <meta property="og:image:alt" content="sp00fexpl01t logo">
+    <meta property="profile:username" content="sp00fexpl01t">
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary">
     <meta name="twitter:site" content="@harshitruwali">
     <meta name="twitter:creator" content="@harshitruwali">
+    <meta name="twitter:title" content="Harshit Ruwali (sp00fexpl01t) | Sr. Software Engineer">
+    <meta name="twitter:image" content="https://sp00fexpl01t.rocks/assets/images/sp00fexpl01t-logo.png">
+
+    <!-- Structured data: ties the name and the handle into one entity -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Person",
+                "@id": "https://sp00fexpl01t.rocks/#person",
+                "name": "Harshit Ruwali",
+                "alternateName": "sp00fexpl01t",
+                "url": "https://sp00fexpl01t.rocks/",
+                "image": "https://sp00fexpl01t.rocks/assets/images/sp00fexpl01t-logo.png",
+                "jobTitle": "Sr. Software Engineer",
+                "worksFor": { "@type": "Organization", "name": "BHIVE Workspace" },
+                "alumniOf": { "@type": "CollegeOrUniversity", "name": "Vellore Institute of Technology, Bhopal" },
+                "address": { "@type": "PostalAddress", "addressCountry": "IN" },
+                "knowsAbout": ["Backend engineering", "Python", "FastAPI", "PostgreSQL", "Rust", "Data engineering", "DBT", "AWS", "DevOps", "Ansible", "Proxmox", "OPNsense", "Tailscale", "Grafana", "Prometheus", "Local LLM inference", "llama.cpp", "RAG", "Security", "Capture the flag"],
+                "sameAs": [
+                    "https://github.com/HarshitRuwali",
+                    "https://www.linkedin.com/in/harshitruwali",
+                    "https://x.com/harshitruwali",
+                    "https://t.me/harshitruwali",
+                    "https://blog.sp00fexpl01t.rocks/",
+                    "https://www.instagram.com/sp00fexpl01t",
+                    "https://www.youtube.com/@harshitruwali",
+                    "https://tryhackme.com/p/sp00fexpl01t",
+                    "https://app.hackthebox.com/profile/415817",
+                    "https://stackoverflow.com/users/12245463/harshit-ruwali"
+                ]
+            },
+            {
+                "@type": "WebSite",
+                "@id": "https://sp00fexpl01t.rocks/#website",
+                "url": "https://sp00fexpl01t.rocks/",
+                "name": "sp00fexpl01t",
+                "alternateName": "Harshit Ruwali",
+                "publisher": { "@id": "https://sp00fexpl01t.rocks/#person" }
+            },
+            {
+                "@type": "ProfilePage",
+                "@id": "https://sp00fexpl01t.rocks/#webpage",
+                "url": "https://sp00fexpl01t.rocks/",
+                "name": "Harshit Ruwali (sp00fexpl01t) | Sr. Software Engineer",
+                "isPartOf": { "@id": "https://sp00fexpl01t.rocks/#website" },
+                "mainEntity": { "@id": "https://sp00fexpl01t.rocks/#person" }
+            }
+        ]
+    }
+    </script>
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png">
@@ -29,22 +85,17 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace'],
-                    },
-                }
-            }
-        }
-    </script>
-
     <style>
+        /* Base reset (replaces the Tailwind CDN preflight this page relied on) */
+        *, ::before, ::after { box-sizing: border-box; border: 0 solid #e5e7eb; }
+        html { line-height: 1.5; -webkit-text-size-adjust: 100%; font-family: Inter, sans-serif; }
+        body { margin: 0; line-height: inherit; }
+        h1, h2, h3, h4, h5, h6 { font-size: inherit; font-weight: inherit; }
+        h1, h2, h3, h4, h5, h6, p, blockquote, dl, dd, figure, pre { margin: 0; }
+        ol, ul { list-style: none; margin: 0; padding: 0; }
+        a { color: inherit; text-decoration: inherit; }
+        b, strong { font-weight: bolder; }
+        img, svg { display: block; max-width: 100%; height: auto; }
         * { scroll-behavior: smooth; }
         body { background-color: #111827; color: #e5e7eb; overflow-x: hidden; counter-reset: section-counter; }
         ::selection { background-color: #3b82f6; color: #0b1120; }
@@ -158,9 +209,14 @@
             .cta-buttons { flex-direction: column; }
             .btn { justify-content: center; }
         }
+        @media (max-width: 640px) {
+            nav { padding: 0.75rem 1rem; }
+            .nav-container { flex-wrap: wrap; gap: 0.5rem 1rem; }
+            .nav-links { gap: 0.5rem 1rem; flex-wrap: wrap; font-size: 0.8rem; }
+        }
     </style>
 
-    <title>Harshit Ruwali - Software Engineer</title>
+    <title>Harshit Ruwali (sp00fexpl01t) | Sr. Software Engineer</title>
 </head>
 <body>
     <!-- Navigation -->
@@ -202,7 +258,7 @@
             </div>
             <div class="about-text">
                 <p>
-                    I'm a Sr. Software Engineer at BHIVE Workspace, owning the data platform end-to-end: ETL
+                    I'm Harshit Ruwali, known online as sp00fexpl01t. I'm a Sr. Software Engineer at BHIVE Workspace, owning the data platform end-to-end: ETL
                     architecture, warehouse design, vendor integrations, and the infrastructure underneath it. I built
                     the team's in-house Superset MCP server and the internal data libraries everyone builds on top of.
                     Before that: serverless migrations at itilite, CI/CD and bastion hosts at Plypicker.
