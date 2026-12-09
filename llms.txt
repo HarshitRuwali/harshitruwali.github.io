@@ -1,0 +1,26 @@
+# sp00fexpl01t
+
+> sp00fexpl01t is the online handle of Harshit Ruwali, a Sr. Software Engineer at BHIVE Workspace in India. He works on backend systems, data platforms and DevOps, runs a self-hosted homelab (Proxmox, OPNsense, Tailscale, local LLM inference), and writes about it at blog.sp00fexpl01t.rocks. He also plays CTFs as sp00fexpl01t on HackTheBox and TryHackMe.
+
+## Profile
+
+- [Portfolio](https://sp00fexpl01t.rocks/): work history, projects, homelab, achievements and contact
+- [Résumé (PDF)](https://sp00fexpl01t.rocks/resources/resume.pdf)
+- [GitHub](https://github.com/HarshitRuwali)
+- [LinkedIn](https://www.linkedin.com/in/harshitruwali)
+
+## Writing
+
+- [Blog](https://blog.sp00fexpl01t.rocks/): posts on PostgreSQL, homelab infrastructure, security and local AI
+- [Blog sitemap](https://blog.sp00fexpl01t.rocks/sitemap.xml): every published post
+
+## Projects
+
+- [homelab-infra](https://github.com/HarshitRuwali/homelab-infra): the homelab as code (Ansible fleet automation, Grafana/Prometheus/Loki monitoring, semantic memory for AI agents, S3 backups, security tooling). Docs: https://harshitruwali.github.io/homelab-infra/
+- [PgPulse](https://github.com/HarshitRuwali/pgpulse): PostgreSQL replication monitoring in Rust, first as a service, then as a native extension
+
+## Security
+
+- [TryHackMe](https://tryhackme.com/p/sp00fexpl01t)
+- [HackTheBox](https://app.hackthebox.com/profile/415817)
+- [GPG public key](https://sp00fexpl01t.rocks/resources/Harshit%20Ruwali%20%28325A6F7A%29%20%E2%80%93%20Public.asc): fingerprint 3049 D537 4C8A 649C 566F D92A 2216 13AA 325A 6F7A
